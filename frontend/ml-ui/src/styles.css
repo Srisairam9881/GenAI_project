@@ -1,0 +1,56 @@
+/* ================= GLOBAL RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ================= BODY & ROOT ================= */
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ================= ANGULAR ROOT ================= */
+app-root {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ================= ROUTER CONTENT SCROLL ================= */
+router-outlet + * {
+  flex: 1;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+
+  /* hide scrollbar */
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+router-outlet + *::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+
+/* ================= TYPOGRAPHY SPACING ================= */
+h2, h3, h4 {
+  margin-bottom: 12px;
+}
+
+p {
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+ul {
+  margin: 12px 0;
+  padding-left: 20px;
+}
+
+li {
+  margin-bottom: 6px;
+}

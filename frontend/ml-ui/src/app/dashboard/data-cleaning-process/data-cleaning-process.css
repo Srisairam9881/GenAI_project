@@ -1,0 +1,293 @@
+/* ================= CONTAINER ================= */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px 20px;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 28px;
+  margin-bottom: 24px;
+  box-shadow: 0 8px 25px rgba(0,0,0,.08);
+}
+
+/* ================= UPLOAD CARD ================= */
+.upload-card {
+  text-align: center;
+  padding: 44px 28px;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+}
+
+.upload-content {
+  max-width: 420px;
+  margin: auto;
+}
+
+.upload-icon {
+  font-size: 48px;
+  margin-bottom: 14px;
+}
+
+.upload-btn {
+  display: inline-block;
+  background: #2563eb;
+  color: white;
+  padding: 12px 26px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+.upload-btn:hover {
+  background: #1d4ed8;
+}
+
+.upload-btn input {
+  display: none;
+}
+
+.upload-hint {
+  display: block;
+  margin-top: 12px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.loading-text {
+  margin-top: 16px;
+  font-weight: 500;
+}
+
+/* ================= OVERVIEW ================= */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.overview-grid div {
+  background: #f8fafc;
+  padding: 16px;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.overview-grid span {
+  display: block;
+  font-size: 22px;
+  font-weight: 700;
+  margin-top: 6px;
+}
+
+/* ================= COLUMNS ================= */
+.column-box {
+  margin-top: 22px;
+}
+
+.chip-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.chip {
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  color: #0369a1;
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chip.cat {
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+}
+
+/* ================= BUTTONS ================= */
+button {
+  background: #0f172a;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+/* ================= STATES ================= */
+.danger {
+  border-left: 5px solid #dc2626;
+}
+
+.success {
+  border-left: 5px solid #16a34a;
+}
+
+.danger-btn {
+  background: #dc2626;
+}
+
+/* ================= AUTOML CARD ================= */
+.automl-card {
+  margin-top: 28px;
+  padding: 32px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #ffffff, #f8fafc);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* ================= HEADER ================= */
+.automl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.automl-header h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.automl-badge {
+  background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+  color: #0369a1;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ================= SUMMARY ================= */
+.automl-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.automl-summary div {
+  background: #f1f5f9;
+  padding: 18px;
+  border-radius: 14px;
+  text-align: center;
+}
+
+.automl-summary b {
+  display: block;
+  font-size: 13px;
+  color: #475569;
+}
+
+.automl-summary span {
+  margin-top: 8px;
+  display: block;
+  font-size: 16px;
+  font-weight: 700;
+  color: #020617;
+}
+
+/* ================= BEST MODEL ================= */
+.best-model-box {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 34px;
+  padding: 22px;
+  background: linear-gradient(135deg, #fff7ed, #fef3c7);
+  border-left: 8px solid #f59e0b;
+  border-radius: 18px;
+}
+
+.best-model-box h4 {
+  font-size: 18px;
+  font-weight: 700;
+  color: #78350f;
+}
+
+.best-model-box p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: #92400e;
+}
+
+.trophy {
+  font-size: 42px;
+}
+
+/* ================= TITLES ================= */
+.section-title {
+  margin-top: 36px;
+  margin-bottom: 18px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+/* ================= TABLE ================= */
+.leaderboard {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.leaderboard th,
+.leaderboard td {
+  padding: 14px 16px;
+  font-size: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.leaderboard tbody tr:hover {
+  background: #f1f5f9;
+}
+
+.highlight {
+  background: linear-gradient(135deg, #ecfeff, #cffafe);
+  font-weight: 700;
+  color: #0369a1;
+}
+
+/* ================= FEATURES ================= */
+.features-box {
+  margin-top: 34px;
+}
+
+.feature-group {
+  margin-top: 24px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .automl-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .best-model-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .trophy {
+    font-size: 36px;
+  }
+}

@@ -1,0 +1,45 @@
+<div class="dashboard-container">
+
+  <div class="welcome-card">
+    <h2>👋 Welcome, {{ auth.getUsername() }}</h2>
+    <p>
+      Your personal AutoML workspace to clean datasets,
+      build ML models automatically, and get help from an AI chatbot.
+    </p>
+  </div>
+
+  <div class="dashboard-grid">
+    <div class="feature-card">
+      <div class="feature-icon">📂</div>
+      <h3>Dataset Cleaning</h3>
+      <p>Upload CSV files, detect issues, and clean data with one click.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🤖</div>
+      <h3>AutoML Models</h3>
+      <p>Train multiple ML models and automatically select the best one.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">💬</div>
+      <h3>AI Chatbot</h3>
+      <p>Ask questions, understand models, and get Python ML code.</p>
+    </div>
+
+    <div class="feature-card">
+      <div class="feature-icon">🔐</div>
+      <h3>Data Privacy</h3>
+      <p>Your data is temporary and deleted automatically on logout.</p>
+    </div>
+  </div>
+
+  <div class="info-strip">
+    <h4>🔒 Privacy & Session Info</h4>
+    <p>
+      All datasets and model results are stored only during your session.
+      Once you logout, everything is permanently deleted.
+    </p>
+  </div>
+
+</div>

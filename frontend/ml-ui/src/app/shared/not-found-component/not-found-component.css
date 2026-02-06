@@ -1,0 +1,58 @@
+.not-found-page {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.not-found-card {
+  background: #ffffff;
+  padding: 50px 42px;
+  border-radius: 18px;
+  text-align: center;
+  max-width: 420px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+/* 404 */
+.code {
+  font-size: 76px;
+  font-weight: 700;
+  color: #0f172a;
+  margin-bottom: 14px;     /* ✅ SPACE BELOW 404 */
+  line-height: 1;          /* ✅ PREVENT CROWDING */
+}
+
+/* Page Not Found */
+.title {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 14px;     /* ✅ SPACE BELOW TITLE */
+  color: #1f2937;
+}
+
+/* Description */
+.message {
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 30px;     /* ✅ SPACE ABOVE BUTTON */
+}
+
+/* Button */
+.home-btn {
+  display: inline-block;
+  padding: 12px 28px;
+  border-radius: 8px;
+  background: #4facfe;
+  color: #000;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.home-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(79, 172, 254, 0.45);
+}

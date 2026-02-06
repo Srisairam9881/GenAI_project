@@ -1,0 +1,82 @@
+<div class="container">
+
+  <!-- ================= UPLOAD ================= -->
+  <section class="card upload-card" *ngIf="!profile">
+    <div class="upload-content">
+      <div class="upload-icon">📂</div>
+
+      <h2>Upload Dataset</h2>
+      <p>Upload a CSV file to analyze, clean, and run AutoML</p>
+
+      <label class="upload-btn">
+        <input type="file" (change)="upload($event)">
+        Choose CSV File
+      </label>
+
+      <span class="upload-hint">Supported format: .csv</span>
+
+      <p *ngIf="loadingProfile && !profile" class="loading-text">
+        ⏳ Analyzing dataset…
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= DATASET OVERVIEW ================= -->
+  <section class="card" *ngIf="profile">
+    <h2>📊 Dataset Overview</h2>
+
+    <div class="overview-grid">
+      <div><b>Rows</b><span>{{ profile.rows }}</span></div>
+      <div><b>Total Columns</b><span>{{ profile.columns.length }}</span></div>
+      <div><b>Missing</b><span>{{ profile.missing }}</span></div>
+      <div><b>Duplicates</b><span>{{ profile.duplicates }}</span></div>
+    </div>
+
+    <div class="column-box">
+      <h4>🔢 Numeric Columns ({{ profile.numeric.length }})</h4>
+      <div class="chip-container">
+        <span class="chip" *ngFor="let c of profile.numeric">{{ c }}</span>
+      </div>
+    </div>
+
+    <div class="column-box">
+      <h4>🔤 Categorical Columns ({{ profile.categorical.length }})</h4>
+      <div class="chip-container">
+        <span class="chip cat" *ngFor="let c of profile.categorical">{{ c }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLEAN ================= -->
+  <section class="card danger" *ngIf="profile">
+    <h3>⚠ Data Status</h3>
+
+    <ul *ngIf="profile.issues.length">
+      <li *ngFor="let i of profile.issues">{{ i }}</li>
+    </ul>
+
+    <p *ngIf="!profile.issues.length">
+      ✅ Dataset is already clean and ML-ready
+    </p>
+
+    <button
+      type="button"
+      class="danger-btn"
+      (click)="clean()"
+      [disabled]="loadingClean || !profile.issues.length">
+      {{ loadingClean ? 'Cleaning…' : 'Clean Dataset' }}
+    </button>
+  </section>
+
+  <!-- ================= CLEAN REPORT ================= -->
+  <section class="card success" *ngIf="report.length">
+    <h3>✅ Cleaning Summary</h3>
+    <ul>
+      <li *ngFor="let r of report">{{ r }}</li>
+    </ul>
+    <button (click)="download()">⬇️ Download Cleaned CSV</button>
+  </section>
+<!-- ================= AUTOML ================= -->
+
+
+</div>

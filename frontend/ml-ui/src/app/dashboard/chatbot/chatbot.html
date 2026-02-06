@@ -1,0 +1,36 @@
+<!-- Floating Icon -->
+<div class="chatbot-icon" *ngIf="!isOpen" (click)="toggle()">
+  💬
+</div>
+
+<!-- Chat Panel -->
+<div class="chatbot-panel" *ngIf="isOpen">
+
+  <!-- Header -->
+  <div class="chat-header">
+    <span>🤖 Chat with Dataset</span>
+    <button (click)="toggle()">✖</button>
+  </div>
+
+  <!-- Messages -->
+  <div class="chat-body" #chatBody>
+    <div
+      *ngFor="let m of messages"
+      class="message"
+      [ngClass]="m.sender">
+      {{ m.text }}
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="chat-input">
+    <input
+      type="text"
+      placeholder="Ask about your dataset..."
+      [(ngModel)]="question"
+      (keyup.enter)="sendMessage()" />
+
+    <button (click)="sendMessage()">Send</button>
+  </div>
+
+</div>

@@ -1,0 +1,41 @@
+<div class="login-page">
+  <div class="auth-card">
+
+    <h2>Create Account</h2>
+
+    <form [formGroup]="signupForm" (ngSubmit)="submit()">
+
+      <div class="field">
+        <input type="text" formControlName="username" required />
+        <label>Username</label>
+      </div>
+
+      <div class="field">
+        <input type="email" formControlName="email" required />
+        <label>Email</label>
+      </div>
+
+      <div class="field">
+        <input type="password" formControlName="password" required />
+        <label>Password</label>
+      </div>
+
+      <small *ngIf="signupForm.invalid && signupForm.touched && !errorMessage">
+        Please enter valid details
+      </small>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Creating account...' : 'Signup' }}
+      </button>
+
+      <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    </form>
+
+    <p class="signup-link">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+</div>

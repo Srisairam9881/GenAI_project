@@ -1,0 +1,108 @@
+<div class="container">
+
+  <!-- ================= LOADING ================= -->
+  <div class="card loading" *ngIf="loadingAutoML">
+    <div class="spinner"></div>
+    <p>🤖 Running AutoML using Gemini AI…</p>
+  </div>
+
+  <!-- ================= NO DATA ================= -->
+  <div class="card" *ngIf="!loadingAutoML && !profile">
+    <h3>📂 No Dataset Found</h3>
+    <p>Please upload and clean a dataset to continue.</p>
+  </div>
+
+  <!-- ================= AUTOML RESULT ================= -->
+  <div class="card" *ngIf="!loadingAutoML && automlResult">
+
+    <div class="title">
+      🤖 AI AutoML Results
+    </div>
+
+    <!-- ================= WARNING MESSAGE ================= -->
+    <div *ngIf="warningMessage" class="warning">
+      {{ warningMessage }}
+    </div>
+
+    <!-- ===== GRID: AI DECISION + BEST MODEL ===== -->
+    <div class="grid">
+
+      <!-- AI DECISION -->
+      <div class="box ai">
+        <h4>🧠 Gemini AI Decision</h4>
+        <p><b>Learning Type:</b> {{ automlResult.ai_decision.learning_type }}</p>
+        <p><b>Task:</b> {{ automlResult.ai_decision.task }}</p>
+        <p><b>Target:</b> {{ automlResult.ai_decision.target || 'None' }}</p>
+      </div>
+
+      <!-- BEST MODEL -->
+      <div class="box best">
+        <h4>🏆 Best Model</h4>
+        <div class="model">{{ automlResult.best_model }}</div>
+        <div class="score">
+          {{ automlResult.metric }} :
+          <b>{{ automlResult.best_score }}</b>
+        </div>
+
+        <button
+          class="btn btn-primary"
+          (click)="getCode()"
+          [disabled]="codeLoading">
+          💻 View Generated Code
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ===== LEADERBOARD ===== -->
+    <div class="box full">
+      <h4>📊 Model Leaderboard</h4>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>{{ automlResult.metric }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr
+            *ngFor="let r of automlResult.results"
+            [class.highlight]="r.model === automlResult.best_model">
+            <td>{{ r.model }}</td>
+            <td>{{ r.score }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+<!-- ================= CODE MODAL ================= -->
+<div class="overlay" *ngIf="showCodePopup">
+  <div class="modal">
+
+    <!-- HEADER -->
+    <div class="modal-header">
+      <span>📄 Generated Python Code</span>
+      <button (click)="closeCodePopup()">✖</button>
+    </div>
+
+    <!-- BODY -->
+    <pre class="modal-body">
+{{ codeLoading ? '🤖 Generating code…' : generatedCode }}
+    </pre>
+
+    <!-- FOOTER -->
+    <div class="modal-footer">
+      <button class="btn btn-secondary" (click)="closeCodePopup()">
+        Close
+      </button>
+      <button class="btn btn-primary" (click)="copyCode()">
+        📋 Copy Code
+      </button>
+    </div>
+
+  </div>
+</div>

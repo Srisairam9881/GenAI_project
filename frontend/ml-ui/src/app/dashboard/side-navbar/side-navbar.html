@@ -1,0 +1,40 @@
+<aside class="sidenav">
+  <div class="logo">🤖 AutoML Lab</div>
+
+  <div class="sub-title">ML Platform</div>
+
+  <nav>
+    <a
+      class="nav-item"
+      routerLink="user-dashboard"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span>📊</span> Dashboard
+    </a>
+
+    <a
+      class="nav-item"
+      routerLink="dataset"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span>📂</span> Dataset Cleaning
+    </a>
+
+    <a
+      class="nav-item"
+      routerLink="cleaned-dataset-overview"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }">
+      <span>🧹</span> Overview Cleaned Dataset
+    </a>
+
+    <a
+      class="nav-item"
+      routerLink="automl"
+      routerLinkActive="active">
+      <span>🤖</span> AutoML
+    </a>
+  </nav>
+
+  <div class="footer">v1.0</div>
+</aside>

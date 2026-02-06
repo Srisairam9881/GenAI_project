@@ -1,0 +1,34 @@
+<nav class="navbar">
+  <div class="nav-left">
+    <span class="logo">🚀 ML Automation Platform</span>
+  </div>
+
+  <div class="menu-icon" (click)="toggleMenu()">☰</div>
+
+  <ul class="nav-links" [class.open]="menuOpen">
+
+    <!-- NOT LOGGED IN -->
+     <li *ngIf="!auth.isLoggedIn()">
+      <a routerLink="/homepage" routerLinkActive="active" (click)="closeMenu()">Home Page</a>
+    </li>
+    <li *ngIf="!auth.isLoggedIn()">
+      <a routerLink="/login" routerLinkActive="active" (click)="closeMenu()">Login</a>
+    </li>
+
+    <li *ngIf="!auth.isLoggedIn()">
+      <a routerLink="/signup" routerLinkActive="active" (click)="closeMenu()">Create Account</a>
+    </li>
+
+    <!-- LOGGED IN -->
+    <li *ngIf="auth.isLoggedIn()" class="nav-item">
+      <a routerLink="/dashboard" class="username" (click)="closeMenu()">
+        👤 {{ auth.getUsername() }}
+      </a>
+    </li>
+
+    <li *ngIf="auth.isLoggedIn()" class="nav-item">
+      <button class="logout-btn" (click)="logout()">Logout</button>
+    </li>
+
+  </ul>
+</nav>

@@ -1,0 +1,80 @@
+<div class="container">
+
+  <!-- ================= LOADING ================= -->
+  <!-- <section class="card" *ngIf="loadingProfile">
+    <p>⏳ Loading dataset information…</p>
+  </section> -->
+
+  <!-- ================= NO DATA ================= -->
+  <section class="card" *ngIf="!loadingProfile && !profile">
+    <h3>📂 No Dataset Found</h3>
+    <p>Please upload and clean a dataset to view the overview.</p>
+  </section>
+
+  <!-- ================= DATASET OVERVIEW ================= -->
+  <section class="card" *ngIf="profile">
+    <h2>📊 Dataset Overview</h2>
+
+    <div class="overview-grid">
+      <div><b>Rows</b><span>{{ profile.rows }}</span></div>
+      <div><b>Total Columns</b><span>{{ profile.columns.length }}</span></div>
+      <div><b>Missing</b><span>{{ profile.missing }}</span></div>
+      <div><b>Duplicates</b><span>{{ profile.duplicates }}</span></div>
+    </div>
+
+    <div class="column-box">
+      <h4>🔢 Numeric Columns ({{ profile.numeric.length }})</h4>
+      <div class="chip-container">
+        <span class="chip" *ngFor="let c of profile.numeric">{{ c }}</span>
+      </div>
+    </div>
+
+    <div class="column-box">
+      <h4>🔤 Categorical Columns ({{ profile.categorical.length }})</h4>
+      <div class="chip-container">
+        <span class="chip cat" *ngFor="let c of profile.categorical">{{ c }}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CLEAN ================= -->
+  <section class="card danger" *ngIf="profile">
+    <h3>⚠ Data Status</h3>
+
+    <ul *ngIf="profile.issues.length">
+      <li *ngFor="let i of profile.issues">{{ i }}</li>
+    </ul>
+
+    <p *ngIf="!profile.issues.length">
+      ✅ Dataset is already clean and ML-ready
+    </p>
+
+    <button
+      type="button"
+      (click)="clean()"
+      [disabled]="loadingClean || !profile.issues.length">
+      {{ loadingClean ? 'Cleaning…' : 'Clean Dataset' }}
+    </button>
+  </section>
+
+  <!-- ================= CLEANED & DOWNLOAD ================= -->
+  <section class="card success" *ngIf="profile && isCleaned">
+    <h3>✅ Cleaned Dataset Ready</h3>
+
+    <ul *ngIf="report.length">
+      <li *ngFor="let r of report">{{ r }}</li>
+    </ul>
+
+    <p *ngIf="!report.length">
+      Dataset was already clean. No changes were required.
+    </p>
+
+    <button
+      type="button"
+      (click)="download()"
+      [disabled]="downloading">
+      {{ downloading ? 'Downloading…' : '⬇️ Download Cleaned CSV' }}
+    </button>
+  </section>
+
+</div>

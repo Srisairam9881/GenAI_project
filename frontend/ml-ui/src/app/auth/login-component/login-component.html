@@ -1,0 +1,52 @@
+<div class="login-page">
+  <div class="auth-card">
+
+    <h2>Login</h2>
+
+    <form [formGroup]="loginForm" (ngSubmit)="submit()">
+
+      <!-- USERNAME / EMAIL -->
+      <div class="field">
+        <input
+          type="text"
+          formControlName="identifier"
+          required
+        />
+        <label>Username or Email</label>
+      </div>
+
+      <!-- PASSWORD -->
+      <div class="field">
+        <input
+          type="password"
+          formControlName="password"
+          required
+        />
+        <label>Password</label>
+      </div>
+
+      <!-- FRONTEND VALIDATION -->
+      <small *ngIf="loginForm.invalid && loginForm.touched && !errorMessage">
+        Please fill all required fields
+      </small>
+
+      <!-- BUTTON -->
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Logging in...' : 'Login' }}
+      </button>
+
+      <!-- BACKEND ERROR -->
+      <p class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </p>
+
+    </form>
+
+    <!-- SIGNUP LINK -->
+    <p class="signup-link">
+      Don’t have an account?
+      <a routerLink="/signup">Create Account</a>
+    </p>
+
+  </div>
+</div>

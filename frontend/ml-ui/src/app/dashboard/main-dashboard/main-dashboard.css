@@ -1,0 +1,66 @@
+/* Whole dashboard area */
+.dashboard-layout {
+  display: flex;
+  height: calc(100vh - 70px); /* subtract top navbar height */
+  width: 100%;
+  overflow: hidden;          /* 🔑 stop layout movement */
+}
+
+/* Left sidebar */
+app-side-navbar {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+/* Right content */
+.dashboard-content {
+  flex: 1;
+  padding: 24px;
+  background: #f8fafc;
+
+  overflow-y: auto;          /* ✅ ONLY this scrolls */
+  overflow-x: hidden;
+
+  scroll-behavior: smooth;
+
+  /* hide scrollbar */
+  scrollbar-width: none;
+}
+
+.dashboard-content::-webkit-scrollbar {
+  width: 0;
+}
+
+/* Floating Icon */
+.chatbot-icon {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #2563eb;
+  color: white;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+  z-index: 9999;
+}
+
+/* Chat Panel */
+.chatbot-panel {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 340px;
+  height: 460px;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+  display: flex;
+  flex-direction: column;
+  z-index: 10000;
+}

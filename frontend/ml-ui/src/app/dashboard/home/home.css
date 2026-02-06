@@ -1,0 +1,125 @@
+/* ================= DASHBOARD CONTAINER ================= */
+.dashboard-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 24px;
+}
+
+/* ================= WELCOME CARD ================= */
+.welcome-card {
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: #ffffff;
+  padding: 28px;
+  border-radius: 16px;
+  margin-bottom: 32px;
+  box-shadow: 0 16px 40px rgba(37, 99, 235, 0.35);
+}
+
+.welcome-card h2 {
+  font-size: 22px;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.welcome-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* ================= GRID ================= */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+}
+
+/* ================= FEATURE CARD ================= */
+.feature-card {
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 26px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
+  transition: all 0.25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle top accent */
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 5px;
+  width: 100%;
+  background: linear-gradient(90deg, #2563eb, #38bdf8);
+}
+
+/* hover effect */
+.feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 48px rgba(15, 23, 42, 0.15);
+}
+
+/* ================= ICON ================= */
+.feature-icon {
+  font-size: 36px;
+  margin-bottom: 14px;
+}
+
+/* ================= CARD TEXT ================= */
+.feature-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: #020617;
+  margin-bottom: 8px;
+}
+
+.feature-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #475569;
+}
+
+/* ================= INFO STRIP ================= */
+.info-strip {
+  margin-top: 34px;
+  padding: 22px;
+  background: linear-gradient(135deg, #f8fafc, #eef2ff);
+  border-radius: 16px;
+  border-left: 6px solid #2563eb;
+}
+
+.info-strip h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: #020617;
+}
+
+.info-strip p {
+  font-size: 13px;
+  color: #475569;
+  line-height: 1.6;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .dashboard-container {
+    padding: 18px;
+  }
+
+  .welcome-card {
+    padding: 22px;
+  }
+
+  .feature-card {
+    padding: 22px;
+  }
+
+  .feature-icon {
+    font-size: 32px;
+  }
+}
